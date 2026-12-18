@@ -1,0 +1,116 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: Arbitrary logarithmic savings for prime coverings and Jacobsthal's function
+  description: >-
+    For every fixed real A > 0, the longest interval covered by one residue
+    class for each prime up to x has length O_A(x²/(log x)^A). The supremum of
+    Jacobsthal's function over positive integers with at most k distinct prime
+    factors is O_A(k²/(log k)^A). A quantitative lower bound counts integers
+    avoiding all chosen classes, uniformly over the assignments.
+  authors: [Hoonseok Yoon]
+  responsible_maintainers: [Hoonseok Yoon]
+  license: Apache-2.0
+classification:
+  arxiv: [math.NT]
+  msc2020: [11N35, 11N36]
+sources:
+  - title: Arbitrary logarithmic savings for prime coverings and Jacobsthal's function
+    authors: [Hoonseok Yoon]
+    type: preprint
+    id: https://doi.org/10.5281/zenodo.25373124
+    location: "Version 1.0, Theorems 1.1 and 1.2, pp. 1–2"
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: The paper and its Apache-2.0 Lean companion were released together.
+  - title: A quadratic bound for Jacobsthal's function
+    authors: [OpenAI]
+    type: paper
+    id: https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/A-quadratic-bound-for-Jacobsthals-function-September-25-2026/paper.pdf
+    relationship: adapts
+    note: Decreasing-prime tree, reference limit, sieve and path estimates.
+  - title: A logarithmic gain for unrestricted prime coverings
+    authors: [Rahil Banthia]
+    type: paper
+    id: https://github.com/anotb/erdos-687-log-gain/releases/tag/v0.2.1
+    relationship: adapts
+    note: The proof uses Banthia's numerical margin for the reference sum.
+related_formalizations:
+  - id: https://zenodo.org/records/25373124/files/prime-coverings-lean.zip
+    relationship: adapts
+    note: >-
+      Yoon's Lean 4.34.1 proof of both theorems. This repository ports the
+      required modules and makes the two paper statements explicit for Comparator.
+  - id: https://github.com/anotb/erdos-687-palomar/tree/448df91424da4b0908348bfaa4b92a6275d7cfb0
+    relationship: builds-on
+    note: >-
+      PALOMAR-2026-12-04-000091 v1. Five numerical modules from the v0.2.0
+      port and 762 dependency modules are included verbatim. Banthia proved
+      exponents 2 + 1/8 for Y and 1/8 for h.
+  - id: https://github.com/openai/math/tree/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/lean/OAI/NumberTheory/Jacobsthal
+    relationship: builds-on
+    note: >-
+      Source of the reference limit and analytic estimates. See deps/provenance.json
+      for the original and ported file hashes and the supporting libraries.
+  - id: https://github.com/google-deepmind/formal-conjectures/tree/8f228f29e9b56002251133eb417e1e2019265d63/FormalConjectures/ErdosProblems
+    relationship: adapts
+    note: Covering and signed interval conventions via Banthia's Challenge.
+status:
+  scope: >-
+    The two main theorems of version 1.0. The implied constants and thresholds
+    in Theorem 1.1 may depend on A. Theorem 1.2 has one positive absolute
+    coefficient for all fixed real A ≥ 2, with an eventual threshold depending
+    on A before any residue assignment. Sections 9 and 10, growing exponents
+    and a fixed power saving in x lie outside the claims.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6.3 Astra Max]
+      framework: OpenAI
+      tool_setup: Assisted with the mathematics and manuscript under the author's direction.
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: >-
+        Assisted with research, writing, Lean proofs, the module port and local
+        checks. Parallel agents contributed to the original development.
+    - method: agent
+      models: [Claude, Gemini]
+      framework: Claude and Antigravity
+      tool_setup: Reviewed the earlier statement file before the original proof was completed.
+  spend_usd: not tracked
+  notes: >-
+    Hoonseok Yoon directed the research. Prior work and its own automation
+    disclosures are credited separately in the linked sources.
+fidelity:
+  divergences: >-
+    The conclusions use the paper's real cutoff and supremum conventions.
+    The Lean proof uses a per-prime slope estimate, two-bin pruning and a
+    moving stopping window. It supplies the explicit coefficient 313 exp(γ)/10000.
+    This is a proof of the two conclusions, without a claim that every intermediate
+    statement or discussion in the paper has been formalized.
+review:
+  status: self-assessed
+  notes: >-
+    Earlier AI reviews concerned the original statement file only. The new
+    Challenge and the module port have local checks. Independent human review
+    and priority have not been established.
+alignment:
+  namespace: AllLogPowers
+  statements:
+    - source: Theorem 1.1
+      lean: AllLogPowers.logarithmic_powers
+      module: Solution
+      status: proved
+      note: Both big-O bounds, for each fixed positive real exponent.
+    - source: Theorem 1.2
+      lean: AllLogPowers.many_survivors
+      module: Solution
+      status: proved
+      note: A single positive coefficient precedes the choice of exponent.
+acknowledgements: >-
+  OpenAI, Rahil Banthia, the Formal Conjectures authors, and contributors to Lean,
+  Mathlib, PrimeNumberTheoremAnd, AbsorptionCutoff and the StrongPNT patch.
+  See NOTICE and deps/attribution for the dependency credits.
